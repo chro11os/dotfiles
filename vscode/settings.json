@@ -1,12 +1,12 @@
 {
   "editor.fontFamily": "'Iosevka Nerd Font', monospace",
-  "editor.fontSize": 15,
+  "editor.fontSize": 18,
   "editor.fontLigatures": true,
   "terminal.integrated.fontFamily": "'Iosevka Nerd Font'",
   "terminal.integrated.fontSize": 15,
   "workbench.productIconTheme": "material-product-icons",
   "workbench.activityBar.compact": true,
-  "workbench.iconTheme": "vscode-icons-mac",
+  "workbench.iconTheme": "material-icon-theme",
   "chat.disableAIFeatures": true,
   "claudeCode.hideOnboarding": true,
   "python.createEnvironment.trigger": "off",
@@ -14,5 +14,37 @@
   "terminal.integrated.commandsToSkipShell": [
     "workbench.action.focusActiveEditorGroup",
     "claude-vscode.focus"
-  ]
+  ],
+  "claudeCode.preferredLocation": "panel",
+  "material-icon-theme.folders.color": "#42a5f5",
+
+  // C/C++: clangd for language features, CMake Tools for builds, CodeLLDB for debugging.
+  "[cpp]": { "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd" },
+  "[c]": { "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd" },
+  "clangd.arguments": ["--fallback-style=webkit"], // 4-space indent, same as nvim
+  "clangd.fallbackFlags": ["-std=c++20"], // for files with no project flags
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug CMake target",
+        "type": "lldb",
+        "request": "launch",
+        "program": "${command:cmake.launchTargetPath}",
+        "cwd": "${workspaceFolder}"
+      },
+      {
+        "name": "Debug binary",
+        "type": "lldb",
+        "request": "launch",
+        "program": "${workspaceFolder}/${input:binary}",
+        "cwd": "${workspaceFolder}"
+      }
+    ],
+    "inputs": [
+      { "id": "binary", "type": "promptString", "description": "Binary path, relative to the workspace" }
+    ]
+  },
+  "clangd.detectExtensionConflicts": false,
+  "workbench.colorTheme": "Fluent OLED"
 }
