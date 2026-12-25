@@ -31,7 +31,7 @@ cd dotfiles && ./setup.sh
 | Iosevka Nerd Font | `--cask font-iosevka-nerd-font` | Nerd Fonts release → `~/.local/share/fonts` |
 | Toshy | not needed (native Cmd) | cloned + `./setup_toshy.py install` (asks for sudo) |
 
-It then symlinks everything into `~/.config` and backs up any existing real files/dirs to `*.bak`. Edits made in the apps (including the Toshy preferences GUI) land in this repo. Don't move the folder afterwards, or rerun `./setup.sh` if you do. Update later: `git pull`. New RSCode extension? `rscode --list-extensions > vscode/extensions.txt` (`code` instead of `rscode` if RSCode was not installed with Homebrew). Extensions missing from Open VSX, such as Pylance, are skipped with a note. After a fresh Toshy install, log out and back in.
+It then symlinks everything into `~/.config` and backs up any existing real files/dirs to `*.bak`. Edits made in the apps (including the Toshy preferences GUI) land in this repo. Don't move the folder afterwards, or rerun `./setup.sh` if you do. Update later: `git pull`. New RSCode extension? `rscode --list-extensions > vscode/extensions.txt` (`code` instead of `rscode` if RSCode was not installed with Homebrew). Then remove any that are not on Open VSX, such as Pylance: someone else could publish under a missing name. After a fresh Toshy install, log out and back in.
 
 Toshy upgrades (`toshy-reinstall`) rewrite `toshy_config.py` as a real file. Rerun `./setup.sh` afterwards; it moves that file to `.bak`, so copy over any changes you want to keep first.
 
