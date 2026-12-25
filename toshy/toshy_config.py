@@ -554,6 +554,8 @@ vscodes = [
     "code-oss",
     "cursor",           # New VSCode variant with A.I.
     "vscodium",
+    "rscode",
+    "com.rokartur.rscode",
 ]
 vscodes                         = [x.casefold() for x in vscodes]
 vscodeStr                       = toRgxStr(vscodes)
